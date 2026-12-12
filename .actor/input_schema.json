@@ -1,0 +1,108 @@
+{
+  "title": "Google Play Store Metadata & Reviews Scraper",
+  "description": "Choose a mode and provide app IDs, search terms, or developer IDs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "Choose which Google Play data to extract.",
+      "type": "string",
+      "editor": "select",
+      "enum": ["app_details", "search", "reviews", "developer"],
+      "enumTitles": ["App details", "Search", "User reviews", "Developer catalog"],
+      "default": "app_details"
+    },
+    "appIds": {
+      "title": "Apps",
+      "description": "Android package IDs or Google Play details URLs. Used in App details and User reviews modes.",
+      "type": "array",
+      "editor": "stringList",
+      "default": ["com.spotify.music"]
+    },
+    "searchTerms": {
+      "title": "Search terms",
+      "description": "Enter at least one query in Search mode.",
+      "type": "array",
+      "editor": "stringList",
+      "default": []
+    },
+    "developerIds": {
+      "title": "Developer IDs",
+      "description": "Enter the exact developer name or the numeric ID from its Play Store profile. Used in Developer catalog mode.",
+      "type": "array",
+      "editor": "stringList",
+      "default": []
+    },
+    "country": {
+      "title": "Country",
+      "description": "Two-letter lowercase ISO country code.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[a-z]{2}$",
+      "default": "us"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Two-letter lowercase ISO language code.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[a-z]{2}$",
+      "default": "en"
+    },
+    "maxItems": {
+      "title": "Maximum records",
+      "description": "Maximum unique dataset records across all sources in the run.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 100
+    },
+    "reviewSort": {
+      "title": "Review sort",
+      "description": "Google Play review order.",
+      "type": "string",
+      "editor": "select",
+      "enum": ["newest", "most_relevant", "rating"],
+      "enumTitles": ["Newest", "Most relevant", "Rating"],
+      "default": "newest"
+    },
+    "minRating": {
+      "title": "Minimum review rating",
+      "description": "Include reviews with at least this many stars.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1
+    },
+    "maxRating": {
+      "title": "Maximum review rating",
+      "description": "Include reviews with at most this many stars.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 5
+    },
+    "sinceDate": {
+      "title": "Reviews since",
+      "description": "Include reviews published on or after this UTC date, in YYYY-MM-DD format.",
+      "type": "string",
+      "editor": "datepicker",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "enrichDetails": {
+      "title": "Enrich search results",
+      "description": "Fetch full metadata for each Search result.",
+      "type": "boolean",
+      "default": false
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "description": "Maximum concurrent Google Play requests.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "actorSpecification": 1,
+  "title": "Google Play apps and reviews",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "recordType": {
+        "type": "string",
+        "enum": [
+          "app",
+          "review"
+        ]
+      },
+      "appId": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "developer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "developerId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "developerEmail": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "developerWebsite": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "privacyPolicy": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "genre": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "genreId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "installs": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "inAppProductPrice": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "androidVersion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "contentRating": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "released": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updated": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "recentChanges": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "country": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      },
+      "reviewId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "userName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reviewVersion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "replyText": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "replyDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "ratingsCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "reviewsCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minInstalls": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "thumbsUp": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "free": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "offersIAP": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "screenshots": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "recordType",
+      "appId",
+      "url",
+      "country",
+      "language",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Apps and reviews",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "appId",
+          "title",
+          "developer",
+          "score",
+          "ratingsCount",
+          "installs",
+          "userName",
+          "text",
+          "at",
+          "country",
+          "language",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Record type",
+            "format": "text"
+          },
+          "appId": {
+            "label": "App ID",
+            "format": "text"
+          },
+          "title": {
+            "label": "App title",
+            "format": "text"
+          },
+          "score": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "at": {
+            "label": "Review date",
+            "format": "date"
+          },
+          "url": {
+            "label": "Google Play",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
